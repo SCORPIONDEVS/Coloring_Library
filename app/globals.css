@@ -61,16 +61,20 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--primary-2);b
   background-position:8px 12px,42px 60px,20px 30px,66px 90px;
   print-color-adjust:exact;-webkit-print-color-adjust:exact}
 .cover>*{position:relative}
-.cover .deco{width:98mm;height:84mm;margin:8mm auto 0}
-.cover .party{font-size:30px;letter-spacing:8px;margin:2mm 0 1mm}
-.cover h1{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue','Segoe UI',cursive;
-  font-size:40px;line-height:1.15;margin:1mm 6mm 2mm;max-width:170mm;
-  background:linear-gradient(90deg,#ff595e,#ff924c,#e9b517,#43aa5b,#1982c4,#7c5cff);
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ff595e;
-  print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.cover .for{font-size:16px;font-weight:600;margin:0 0 3mm;color:#4a4553;background:#fff;border:2px dashed #ffb703;border-radius:999px;padding:4px 16px}
+.cover h1.rainbow{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue','Segoe UI',cursive;
+  font-size:42px;line-height:1.12;margin:9mm 6mm 0;max-width:176mm;font-weight:800;letter-spacing:1px;
+  text-shadow:2.5px 2.5px 0 rgba(45,42,50,.16);print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cover h1.rainbow.long{font-size:30px}
+.cover h1.rainbow.xlong{font-size:24px}
+.cover .ribbon{display:inline-block;background:linear-gradient(120deg,#ff595e,#ff924c);color:#fff;
+  font-weight:800;font-size:16px;letter-spacing:.5px;padding:7px 24px;border-radius:999px;margin:4mm 0 0;
+  box-shadow:0 3px 0 #d94a4f;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cover .deco{width:104mm;height:88mm;margin:3mm auto 0}
+.cover .party{font-size:24px;letter-spacing:7px;margin:1mm 0 0}
+.cover .for{font-size:15px;font-weight:600;margin:2mm 0 3mm;color:#4a4553;background:#fff;border:2px dashed #ffb703;border-radius:999px;padding:4px 16px}
+.cover .for-name{font-size:20px;font-weight:800;color:#2d2a32;border:none;background:none;padding:0;margin:0 0 1mm}
 .cover .band-badge{display:inline-block;background:linear-gradient(120deg,#ff595e,#ff924c);color:#fff;font-weight:800;font-size:15px;padding:8px 22px;border-radius:999px;margin:2mm 0;box-shadow:0 3px 0 #d94a4f;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-.cover .belong{margin-top:7mm;font-size:16px;font-weight:700;font-family:'Comic Sans MS','Chalkboard SE','Segoe UI',cursive;color:#2d2a32}
+.cover .belong{margin-top:5mm;font-size:16px;font-weight:700;font-family:'Comic Sans MS','Chalkboard SE','Segoe UI',cursive;color:#2d2a32}
 .cover .name-line{width:90mm;border-bottom:3px dotted #ff595e;height:11mm;margin:2mm auto}
 .cover .date{color:#8a8494;font-size:12.5px;margin-top:auto;padding-bottom:5mm;font-weight:600}
 .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 10mm}
