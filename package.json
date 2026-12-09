@@ -1,0 +1,19 @@
+{
+  "name": "coloring-library",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lumi Livros — plataforma de livros educacionais para colorir (Next.js + Node + PostgreSQL + Docker)",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "test": "node test/smoke.test.js"
+  },
+  "dependencies": {
+    "next": "14.2.15",
+    "pg": "8.13.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}

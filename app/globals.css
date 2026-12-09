@@ -1,10 +1,3 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lumi Livros — Plataforma de Livros para Colorir &amp; Aprender</title>
-<style id="main-style">
 :root{
   --ink:#2d2a32; --muted:#6b6675; --paper:#fdf9f3; --card:#ffffff;
   --primary:#7c5cff; --primary-2:#a78bff; --accent:#ff8fab; --sun:#ffd166;
@@ -18,6 +11,9 @@ body{margin:0;font-family:'Segoe UI',system-ui,-apple-system,'Helvetica Neue',Ar
 .hero h1{margin:0;font-size:clamp(26px,4vw,40px);letter-spacing:-.5px}
 .hero p{margin:10px auto 0;max-width:640px;font-size:16px;opacity:.95}
 .hero .tag{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);padding:4px 14px;border-radius:999px;font-size:13px;margin-bottom:12px}
+.hero nav{margin-top:14px}
+.hero nav a{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);padding:6px 16px;border-radius:999px;margin:0 6px;display:inline-block}
+.hero nav a:hover{background:rgba(255,255,255,.15)}
 .container{max-width:1180px;margin:0 auto;padding:24px 16px 80px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 24px;box-shadow:0 6px 24px rgba(45,42,50,.06);margin-bottom:22px}
 .card h2{margin:0 0 4px;font-size:20px}
@@ -27,17 +23,20 @@ label{display:block;font-size:13px;font-weight:600;margin:0 0 6px;color:#4a4553}
 input[type=text],select,input[type=number]{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
 input[type=text]:focus,select:focus{outline:none;border-color:var(--primary-2);box-shadow:0 0 0 3px rgba(124,92,255,.15)}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{position:relative;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:600;transition:.15s;user-select:none}
-.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:14px;font-weight:600;transition:.15s;user-select:none}
 .chip.on{background:linear-gradient(120deg,#f3efff,#ffe9f0);border-color:var(--primary);color:var(--primary)}
 .chip.on::before{content:"✓"}
 .actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:6px}
-.btn{border:none;cursor:pointer;font-weight:700;font-size:15px;padding:12px 26px;border-radius:14px;transition:.15s}
+.btn{border:none;cursor:pointer;font-weight:700;font-size:15px;padding:12px 26px;border-radius:14px;transition:.15s;text-decoration:none;display:inline-block}
 .btn-primary{background:linear-gradient(120deg,var(--primary),var(--accent));color:#fff;box-shadow:0 6px 18px rgba(124,92,255,.35)}
 .btn-primary:hover{transform:translateY(-2px)}
+.btn-primary:disabled{opacity:.6;cursor:wait;transform:none}
 .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
 .btn-ghost:hover{border-color:var(--primary);color:var(--primary)}
 .hint{color:var(--muted);font-size:12.5px;margin:8px 0 0}
+.msg{padding:10px 16px;border-radius:12px;font-size:14px;margin-top:10px}
+.msg-ok{background:#e8faf1;color:#0a7a4d;border:1px solid #bfeedd}
+.msg-err{background:#fdecec;color:#a02020;border:1px solid #f5c6c6}
 .empty{text-align:center;color:var(--muted);padding:60px 20px;border:2px dashed var(--line);border-radius:20px;font-size:15px}
 /* ---------- PÁGINAS DO LIVRO ---------- */
 .book{display:flex;flex-direction:column;align-items:center;gap:26px}
@@ -48,7 +47,6 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--primary-2);b
 .page-head h2{margin:0;font-size:20px}
 .instruction{font-size:14.5px;color:#4a4553;margin:0 0 12px;background:#faf6ff;border-left:4px solid var(--primary-2);padding:8px 12px;border-radius:0 10px 10px 0}
 .page-foot{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:10.5px;color:#a09aae;letter-spacing:.6px}
-/* capa */
 .cover{display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(160deg,#fff 65%,#f3efff);border:3px solid var(--primary);border-radius:10px}
 .cover .deco{width:78mm;height:78mm;margin:6mm auto 2mm}
 .cover h1{font-size:34px;margin:2mm 0 1mm;color:var(--primary)}
@@ -57,11 +55,11 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--primary-2);b
 .cover .belong{margin-top:6mm;font-size:14px}
 .cover .name-line{width:80mm;border-bottom:2px dotted var(--ink);height:10mm;margin:2mm auto}
 .cover .date{color:var(--muted);font-size:12px;margin-top:auto;padding-bottom:4mm}
-/* exercícios */
 .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px 22px}
 .problem{font-size:16.5px;padding:7px 4px;border-bottom:1px dashed #d8d2c8}
 .blank{display:inline-block;min-width:64px;border-bottom:2px solid var(--ink);height:20px;vertical-align:bottom}
 .big-emoji{font-size:30px;letter-spacing:4px}
+.count-emojis{text-align:center;margin:6mm 0}
 .story{background:#fffaf0;border:1.5px solid #ffe3a6;border-radius:12px;padding:10px 14px;margin:0 0 10px;font-size:15px}
 .write-line{border-bottom:1.8px solid var(--ink);height:26px}
 .trace{font-size:88px;font-weight:900;color:transparent;-webkit-text-stroke:2.2px #555;text-stroke:2.2px #555;font-family:'Arial Black',Arial;margin:0 14px}
@@ -79,17 +77,13 @@ table.grid-table td{border:2px solid var(--ink);width:15mm;height:15mm;text-alig
 table.grid-table td.thick-r{border-right:4px solid var(--ink)}
 table.grid-table td.thick-b{border-bottom:4px solid var(--ink)}
 table.grid-table td.given{background:#f3efff}
-table.grid-table td .cell-blank{display:block;width:100%;height:100%}
 .bank{background:#f0faf5;border:1.5px solid #bfeedd;border-radius:10px;padding:8px 12px;font-size:14px;margin:0 0 10px}
 .bank b{color:#0fa968}
-/* colorir */
 .coloring{text-align:center}
 .coloring svg{width:100%;height:auto;max-height:225mm}
 .color-caption{font-size:13px;color:var(--muted);margin-top:4mm;font-style:italic}
-/* gabarito */
 .answers .ans-item{font-size:13.5px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px dotted #ddd}
 .answers .ans-page{font-weight:800;color:var(--primary)}
-/* certificado */
 .certificate{display:flex;flex-direction:column;align-items:center;text-align:center;border:6px double var(--sun);background:#fffdf5}
 .certificate .cert-emoji{font-size:56px;margin-top:14mm}
 .certificate h1{font-size:30px;color:var(--primary);margin:2mm 0}
@@ -97,86 +91,19 @@ table.grid-table td .cell-blank{display:block;width:100%;height:100%}
 .certificate p{max-width:130mm;font-size:14px;color:#4a4553}
 .certificate .cert-foot{margin-top:auto;margin-bottom:10mm;width:100%;display:flex;justify-content:space-around;font-size:12px;color:var(--muted)}
 .certificate .cert-foot span{border-top:1.5px solid var(--ink);padding-top:3px;width:50mm}
-/* rodapé do app */
 .app-foot{text-align:center;color:var(--muted);font-size:12.5px;padding:10px 0 30px}
+/* lista de livros salvos */
+.saved-list{display:grid;gap:12px}
+.saved-item{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px 18px}
+.saved-item .meta{color:var(--muted);font-size:13px;margin-top:3px}
+.saved-item a{font-weight:800;color:var(--primary);text-decoration:none;font-size:16px}
+.saved-item a:hover{text-decoration:underline}
 @media print{
   @page{size:A4;margin:0}
   body{background:#fff}
-  .hero,.card,.app-foot{display:none}
+  .hero,.card,.app-foot,.no-print{display:none !important}
   .book{gap:0}
   .page{box-shadow:none;border:none;border-radius:0;width:auto;min-height:290mm;page-break-after:always;margin:0 auto}
   .page:last-child{page-break-after:auto}
 }
 @media (max-width:840px){.page{width:100%;min-height:auto;padding:18px}}
-</style>
-</head>
-<body>
-
-<header class="hero">
-  <span class="tag">🎨 Criação · Impressão · Gabarito incluso</span>
-  <h1>Lumi Livros — Livros para Colorir &amp; Aprender</h1>
-  <p>Monte em segundos um livro educacional personalizado: páginas para colorir + atividades de Matemática, Português, Ciências e Desafios, com níveis por faixa etária — de 3 a 10 anos e desafios avançados de 12 a 24 anos.</p>
-</header>
-
-<main class="container">
-
-  <section class="card">
-    <h2>1 · Personalize o livro</h2>
-    <p class="sub">Escolha o nível, os temas e o tamanho — depois gere, imprima e divirta-se.</p>
-    <div class="grid">
-      <div>
-        <label for="inp-name">Nome de quem vai usar o livro</label>
-        <input type="text" id="inp-name" placeholder="Ex.: Maria, Pedro, você…" value="">
-      </div>
-      <div>
-        <label for="inp-title">Título do livro</label>
-        <input type="text" id="inp-title" value="Meu Livro de Aventuras">
-      </div>
-      <div>
-        <label for="sel-band">Faixa etária / nível</label>
-        <select id="sel-band"></select>
-      </div>
-      <div>
-        <label for="sel-pages">Páginas de atividades por tema</label>
-        <select id="sel-pages">
-          <option value="2">2 (livro rápido)</option>
-          <option value="3" selected>3 (equilibrado)</option>
-          <option value="4">4 (completo)</option>
-          <option value="5">5 (maratona)</option>
-        </select>
-      </div>
-    </div>
-
-    <div style="margin-top:16px">
-      <label>Temas do livro</label>
-      <div class="chips" id="chips-subjects"></div>
-      <p class="hint" id="band-hint"></p>
-    </div>
-
-    <div style="margin-top:16px">
-      <label for="inp-seed">Semente de geração <span style="font-weight:400;color:var(--muted)">(opcional — a mesma semente recria exatamente o mesmo livro)</span></label>
-      <input type="text" id="inp-seed" placeholder="Ex.: 42" style="max-width:220px">
-    </div>
-
-    <div class="actions">
-      <button class="btn btn-primary" id="btn-generate">✨ Gerar livro</button>
-      <button class="btn btn-ghost" id="btn-print" style="display:none">🖨️ Imprimir / Salvar em PDF</button>
-      <button class="btn btn-ghost" id="btn-download" style="display:none">💾 Baixar livro (HTML)</button>
-      <button class="btn btn-ghost" id="btn-regen" style="display:none">🎲 Nova versão</button>
-    </div>
-  </section>
-
-  <div id="book" class="book">
-    <div class="empty">Configure acima e clique em <b>✨ Gerar livro</b> — a pré-visualização das páginas aparece aqui.</div>
-  </div>
-
-</main>
-
-<footer class="app-foot">Lumi Livros · conteúdo gerado localmente no seu navegador · pronto para impressão A4</footer>
-
-<script src="js/data.js"></script>
-<script src="js/coloring.js"></script>
-<script src="js/exercises.js"></script>
-<script src="js/app.js"></script>
-</body>
-</html>

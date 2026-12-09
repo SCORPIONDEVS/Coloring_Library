@@ -1,61 +1,92 @@
-# 🎨 Lumi Livros — Plataforma de Livros para Colorir & Aprender
+# 🎨 Lumi Livros — Livros para Colorir & Aprender
 
-Plataforma web (sem dependências, roda 100% no navegador) para **criar livros educacionais personalizados para colorir**, com níveis de dificuldade por faixa etária, prontos para **impressão A4** ou exportação em HTML/PDF.
+Plataforma **full-stack** para criar livros educacionais personalizados para colorir, com níveis de dificuldade por faixa etária, prontos para impressão A4 — com **Next.js (React)**, **API Node.js**, **PostgreSQL** e **Docker**.
 
 ## ✨ Funcionalidades
 
 - **6 faixas etárias / níveis de dificuldade:**
   | Nível | Faixa | Etapa | Exemplos de conteúdo |
   |---|---|---|---|
-  | 🧸 | **3 a 5 anos** | Pré-escola | Contar até 10, somar com desenhos, traçar números, vogais, primeiras letras, partes do corpo |
+  | 🧸 | **3 a 5 anos** | Pré-escola | Contar até 10, somar com desenhos, traçar números, vogais, primeiras letras |
   | ✏️ | **6 a 8 anos** | 1º ao 3º ano | Somar/subtrair até 20, sequências, sílabas, rimas, ciclo da água, mini-sudoku |
-  | 📚 | **9 a 10 anos** | 4º e 5º ano | Multiplicação/divisão, frações, classes de palavras, plurais, cadeia alimentar, quadrado mágico |
-  | 🧪 | **12 a 14 anos** | 6º ao 9º ano | Equações, ordem das operações, inteiros, porcentagem, crase, figuras de linguagem, célula, cifra de César |
-  | 🧠 | **15 a 17 anos** | Ensino Médio | Funções, quadráticas, sistemas, regência, interpretação de texto, literatura, genética, desafios de mestre |
-  | 🏆 | **18 a 24 anos** | Jovem adulto | Combinatória, probabilidade, educação financeira, logaritmos, semântica, redação argumentativa, enigmas avançados |
+  | 📚 | **9 a 10 anos** | 4º e 5º ano | Multiplicação/divisão, frações, classes de palavras, plurais, cadeia alimentar |
+  | 🧪 | **12 a 14 anos** | 6º ao 9º ano | Equações, ordem das operações, porcentagem, crase, figuras de linguagem, célula, cifra de César |
+  | 🧠 | **15 a 17 anos** | Ensino Médio | Funções, quadráticas, regência, interpretação de texto, literatura, genética, desafios de mestre |
+  | 🏆 | **18 a 24 anos** | Jovem adulto | Combinatória, probabilidade, finanças, logaritmos, semântica, redação ENEM, enigmas avançados |
 
 - **4 temas selecionáveis:** Matemática 🔢 · Português & Gramática 📖 · Ciências & Mundo 🔬 · Desafios & Raciocínio 🧩
-- **Desenhos para colorir gerados em SVG** (mandalas, animais, cenários, letras e números) com complexidade que acompanha o nível.
-- **Livro completo gerado em segundos:** capa personalizada, página "Este livro é meu!", separadores por tema, páginas de atividades alternadas com colorir, **gabarito completo** e **diploma** final.
-- **Impressão A4** otimizada (Ctrl+P → salvar em PDF) e **download do livro como HTML** autônomo.
-- **Semente de geração:** a mesma semente recria exatamente o mesmo livro; botão "Nova versão" gera outra combinação.
+- **Desenhos para colorir em SVG** (mandalas, animais, cenários, letras e números) com complexidade por nível
+- **Livro completo:** capa personalizada, separadores por tema, atividades alternadas com colorir, **gabarito** e **diploma**
+- **Banco de dados PostgreSQL:** salve livros gerados e reabra depois pela biblioteca (`/books`)
+- **API REST:** `GET/POST /api/books`, `GET/DELETE /api/books/:id`
+- **Impressão A4** otimizada e **download do livro como HTML**
+- **Semente de geração reproduzível:** a mesma semente recria exatamente o mesmo livro
 
-## 🚀 Como usar
+## 🐳 Rodando com Docker (recomendado)
 
-Basta abrir o `index.html` no navegador (duplo clique) ou servir a pasta:
+Pré-requisito: Docker (com Compose).
 
 ```bash
-cd plataforma-livros-colorir
-python3 -m http.server 8080
-# abra http://localhost:8080
+cp .env.example .env       # opcional — padrões já funcionam
+docker compose up --build
 ```
 
-1. Preencha o nome, o título do livro e escolha a faixa etária.
-2. Marque os temas e o número de páginas por tema.
-3. Clique em **✨ Gerar livro**.
-4. Use **🖨️ Imprimir / Salvar em PDF** ou **💾 Baixar livro (HTML)**.
+Abra **http://localhost:3000** — o PostgreSQL sobe junto, com esquema criado automaticamente (`db/init.sql`) e volume persistente (`dbdata`).
 
-## 📁 Estrutura
+Comandos úteis:
+
+```bash
+docker compose logs -f app     # logs da aplicação
+docker compose down            # parar (dados persistem no volume)
+docker compose down -v         # parar e apagar os dados
+```
+
+## 💻 Rodando sem Docker (desenvolvimento)
+
+Pré-requisitos: Node.js 18+ e um PostgreSQL acessível.
+
+```bash
+npm install
+cp .env.example .env           # ajuste o DATABASE_URL se necessário
+npm run dev                    # http://localhost:3000
+```
+
+O esquema (`CREATE TABLE IF NOT EXISTS`) é aplicado automaticamente na primeira consulta.
+
+## 🗂️ Estrutura
 
 ```
-plataforma-livros-colorir/
-├── index.html          # interface + estilos (inclui CSS de impressão A4)
-├── js/
-│   ├── data.js         # currículo: faixas, bancos de palavras, enigmas, quizzes
-│   ├── coloring.js     # geradores de desenhos para colorir em SVG
-│   ├── exercises.js    # geradores de exercícios por matéria e faixa etária
-│   └── app.js          # montagem do livro, gabarito, exportação
-└── test/smoke.test.js  # teste automatizado (Node) de todas as faixas
+├── app/
+│   ├── page.jsx                  # criador de livros (gerar, imprimir, baixar, salvar)
+│   ├── layout.jsx                # layout raiz
+│   ├── globals.css               # estilos do app + páginas A4 do livro
+│   ├── books/page.jsx            # biblioteca de livros salvos
+│   ├── books/[id]/page.jsx       # visualizar livro salvo + imprimir
+│   └── api/books/…               # API REST (Next route handlers, Node runtime)
+├── components/PrintButton.jsx
+├── lib/
+│   ├── book/data.js              # currículo por faixa etária (palavras, enigmas, quizzes)
+│   ├── book/coloring.js          # geradores de desenhos SVG para colorir
+│   ├── book/exercises.js         # geradores de exercícios por matéria e nível
+│   ├── book/book.js              # montagem do livro (capa → gabarito → diploma)
+│   └── db.js                     # pool pg + ensureSchema
+├── db/init.sql                   # esquema inicial do PostgreSQL
+├── test/smoke.test.js            # teste automatizado (Node)
+├── Dockerfile                    # build multi-stage (node:20-alpine)
+└── docker-compose.yml            # app + postgres:16 + volume + healthcheck
 ```
 
 ## 🧪 Testes
 
 ```bash
-node test/smoke.test.js
+npm test
 ```
+
+Valida geração de livros nas 6 faixas etárias, as 180 combinações de geradores e a reprodutibilidade por semente.
 
 ## 🛠️ Personalização
 
-- **Novos enigmas/quizzes:** edite os bancos em `js/data.js` (`riddles`, `sciQuiz`, etc.).
-- **Novos exercícios:** crie uma função `exMeuExercicio(rng, tier)` retornando `exObj(...)` e adicione-a ao gerador da faixa em `exercises.js` (`MAT_GENS`, `PORT_GENS`, `CIE_GENS`, `DES_GENS`).
-- **Novos desenhos:** adicione uma função SVG em `js/coloring.js` e registre-a em `animals`/`nature` ou em `bySubject`.
+- **Novos enigmas/quizzes:** edite os bancos em `lib/book/data.js` (`riddles`, `sciQuiz`, …)
+- **Novos exercícios:** crie `exMeuExercicio(rng, tier)` retornando `exObj(...)` e registre-a na faixa em `lib/book/exercises.js` (`MAT_GENS`, `PORT_GENS`, `CIE_GENS`, `DES_GENS`)
+- **Novos desenhos:** adicione uma função SVG em `lib/book/coloring.js` e registre em `animals`/`nature` ou em `bySubject`
+- **Variáveis de ambiente:** veja `.env.example` (`DATABASE_URL`, `POSTGRES_*`, `APP_PORT`)

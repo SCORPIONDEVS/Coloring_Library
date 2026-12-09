@@ -1,14 +1,7 @@
 /* Teste automatizado: gera livros de todas as faixas etárias e valida a saída */
-const fs = require('fs');
-const vm = require('vm');
-const path = require('path');
-
-const ROOT = path.join(__dirname, '..');
-const ctx = { console, Date, Math, module: undefined };
-vm.createContext(ctx);
-for (const f of ['data.js', 'coloring.js', 'exercises.js', 'app.js']) {
-  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', f), 'utf8'), ctx, { filename: f });
-}
+import { buildBookHtml } from '../lib/book/book.js';
+import { DATA } from '../lib/book/data.js';
+import { generateExercise, makeRng } from '../lib/book/exercises.js';
 
 let failures = 0;
 function check(name, cond, extra) {
@@ -16,7 +9,6 @@ function check(name, cond, extra) {
   else console.log(`  ✓ ${name}`);
 }
 
-const bands = vm.runInContext('DATA.bands.map(b => b.id)', ctx);
 const subjectSets = {
   '3-5': ['mat', 'port', 'cie'],
   '6-8': ['mat', 'port', 'cie'],
@@ -27,12 +19,16 @@ const subjectSets = {
 };
 
 console.log('Gerando livros de teste para todas as faixas etárias…\n');
-for (const band of bands) {
+for (const band of DATA.bands.map(b => b.id)) {
   for (let trial = 0; trial < 5; trial++) {
-    const html = vm.runInContext(
-      `buildBookHtml({ name: 'Teste ${band}', title: 'Livro ${band}', band: '${band}', subjects: ${JSON.stringify(subjectSets[band])}, pagesPerSubject: 3, seed: ${1000 + trial} })`,
-      ctx
-    );
+    const html = buildBookHtml({
+      name: `Teste ${band}`,
+      title: `Livro ${band}`,
+      band,
+      subjects: subjectSets[band],
+      pagesPerSubject: 3,
+      seed: 1000 + trial,
+    });
     check(`[${band} #${trial}] livro não vazio`, html && html.length > 3000, `${(html || '').length} chars`);
     check(`[${band} #${trial}] tem capa`, html.includes('class="page cover"'));
     check(`[${band} #${trial}] tem gabarito`, html.includes('Gabarito'));
@@ -47,12 +43,23 @@ for (const band of bands) {
   }
 }
 
-/* gabarito coerente: todo exercício registrado tem respostas */
-const probe = vm.runInContext(
-  `(() => { const out = []; for (const b of DATA.bands) { for (const s of DATA.subjects) { for (let i=0;i<12;i++){ const r = makeRng(i*7+3); const ex = generateExercise(s.id, b.id, r); if (!ex || !ex.title || !ex.body || !ex.answers || !ex.answers.length) out.push(b.id+'/'+s.id+'/'+i); } } } return out; })()`,
-  ctx
-);
-check('todos os geradores retornam respostas (180 combinações)', probe.length === 0, probe.join(', '));
+/* gabarito coerente: todo gerador retorna respostas (180 combinações) */
+const broken = [];
+for (const b of DATA.bands) {
+  for (const s of DATA.subjects) {
+    for (let i = 0; i < 12; i++) {
+      const rng = makeRng(i * 7 + 3);
+      const ex = generateExercise(s.id, b.id, rng);
+      if (!ex || !ex.title || !ex.body || !ex.answers || !ex.answers.length) broken.push(`${b.id}/${s.id}/${i}`);
+    }
+  }
+}
+check('todos os geradores retornam respostas (180 combinações)', broken.length === 0, broken.join(', '));
+
+/* semente reproduzível */
+const a = buildBookHtml({ name: 'X', title: 'T', band: '9-10', subjects: ['mat'], pagesPerSubject: 3, seed: 42 });
+const b2 = buildBookHtml({ name: 'X', title: 'T', band: '9-10', subjects: ['mat'], pagesPerSubject: 3, seed: 42 });
+check('mesma semente gera o mesmo livro', a === b2);
 
 console.log(failures === 0 ? '\n✅ Todos os testes passaram.' : `\n❌ ${failures} falha(s).`);
 process.exit(failures === 0 ? 0 : 1);
