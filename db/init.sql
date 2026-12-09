@@ -8,6 +8,9 @@ CREATE TABLE IF NOT EXISTS books (
   pages_per_subject INT NOT NULL DEFAULT 3,
   seed BIGINT NOT NULL DEFAULT 0,
   html TEXT NOT NULL,
+  lang TEXT NOT NULL DEFAULT 'pt',
+  theme TEXT NOT NULL DEFAULT 'aventuras',
+  total_pages INT NOT NULL DEFAULT 24,
   created_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 

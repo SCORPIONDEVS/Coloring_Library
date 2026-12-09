@@ -15,7 +15,7 @@ export default async function BooksPage() {
   try {
     await ensureSchema();
     const result = await pool.query(
-      'SELECT id, title, reader_name, band, created_at FROM books ORDER BY created_at DESC LIMIT 100'
+      'SELECT id, title, reader_name, band, lang, theme, total_pages, created_at FROM books ORDER BY created_at DESC LIMIT 100'
     );
     rows = result.rows;
   } catch (err) {
@@ -43,7 +43,7 @@ export default async function BooksPage() {
                   <Link href={`/books/${row.id}`}>{row.title}</Link>
                   <div className="meta">
                     {row.reader_name ? `Para ${row.reader_name} · ` : ''}
-                    {bandLabel(row.band)} · {new Date(row.created_at).toLocaleString('pt-BR')}
+                    {bandLabel(row.band)} · {row.lang ? String(row.lang).toUpperCase() : 'PT'} · {row.theme || ''} · {row.total_pages || 24} pág. · {new Date(row.created_at).toLocaleString('pt-BR')}
                   </div>
                 </div>
                 <Link className="btn btn-ghost" href={`/books/${row.id}`}>Abrir</Link>

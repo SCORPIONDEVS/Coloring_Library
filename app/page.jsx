@@ -2,21 +2,25 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { DATA } from '@/lib/book/data.js';
+import { LANGS, THEMES, PAGE_TARGETS, I18N } from '@/lib/book/i18n.js';
 import { buildBookHtml, slugify } from '@/lib/book/book.js';
 
 export default function HomePage() {
+  const [lang, setLang] = useState('pt');
   const [name, setName] = useState('');
-  const [title, setTitle] = useState('Meu Livro de Aventuras');
+  const [title, setTitle] = useState('');
+  const [theme, setTheme] = useState(THEMES[0].id);
   const [band, setBand] = useState(DATA.bands[0].id);
   const [subjects, setSubjects] = useState(DATA.defaultSubjects[DATA.bands[0].id]);
-  const [pagesPerSubject, setPagesPerSubject] = useState(3);
+  const [totalPages, setTotalPages] = useState(24);
   const [seedText, setSeedText] = useState('');
   const [html, setHtml] = useState(null);
   const [saveState, setSaveState] = useState(null);
   const [saving, setSaving] = useState(false);
   const lastCfg = useRef(null);
 
-  const bandObj = DATA.bands.find(b => b.id === band);
+  const t = I18N[lang].ui;
+  const bandInfo = I18N[lang].bands[band] || I18N[lang].bands['3-5'];
 
   useEffect(() => {
     setSubjects(DATA.defaultSubjects[band]);
@@ -30,10 +34,12 @@ export default function HomePage() {
     }
     return {
       name,
-      title,
+      title: title.trim() || 'Meu Livro de Aventuras',
       band,
       subjects: subjects.length ? subjects : ['mat'],
-      pagesPerSubject,
+      lang,
+      theme,
+      totalPages,
       seed: s || Math.floor(Math.random() * 1e9),
     };
   }
@@ -52,7 +58,7 @@ export default function HomePage() {
 
   function download() {
     if (!html) return;
-    const doc = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#fff}.book{display:flex;flex-direction:column;align-items:center}</style></head><body><div class="book">${html}</div></body></html>`;
+    const doc = `<!DOCTYPE html><html lang="${lang}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${title}</title><style>body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:#fff}.book{display:flex;flex-direction:column;align-items:center}</style></head><body><div class="book">${html}</div></body></html>`;
     const blob = new Blob([doc], { type: 'text/html;charset=utf-8' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
@@ -77,16 +83,18 @@ export default function HomePage() {
           readerName: cfg.name,
           band: cfg.band,
           subjects: cfg.subjects,
-          pagesPerSubject: cfg.pagesPerSubject,
+          lang: cfg.lang,
+          theme: cfg.theme,
+          totalPages: cfg.totalPages,
           seed: cfg.seed,
           html,
         }),
       });
       const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Falha ao salvar');
-      setSaveState({ ok: true, text: `Livro salvo! Veja em /books/${data.id} ou na lista de livros salvos.` });
+      if (!res.ok) throw new Error(data.error || 'Error');
+      setSaveState({ ok: true, text: t.savedOk });
     } catch (err) {
-      setSaveState({ ok: false, text: `Erro ao salvar: ${err.message}` });
+      setSaveState({ ok: false, text: `${t.savedErr}${err.message}` });
     } finally {
       setSaving(false);
     }
@@ -95,51 +103,63 @@ export default function HomePage() {
   return (
     <>
       <header className="hero no-print">
-        <span className="tag">🎨 Criação · Impressão · Banco de dados · Gabarito incluso</span>
-        <h1>Lumi Livros — Livros para Colorir &amp; Aprender</h1>
-        <p>
-          Monte em segundos um livro educacional personalizado: páginas para colorir + atividades de Matemática,
-          Português, Ciências e Desafios, com níveis por faixa etária — de 3 a 10 anos e desafios avançados de 12 a 24 anos.
-        </p>
+        <span className="tag">{t.heroTag}</span>
+        <h1>{t.heroTitle}</h1>
+        <p>{t.heroDesc}</p>
         <nav>
-          <a href="/books">📚 Livros salvos</a>
+          <a href="/books">{t.navSaved}</a>
         </nav>
       </header>
 
       <main className="container no-print">
         <section className="card">
-          <h2>1 · Personalize o livro</h2>
-          <p className="sub">Escolha o nível, os temas e o tamanho — depois gere, imprima e salve no banco.</p>
+          <h2>{t.sec1}</h2>
+          <p className="sub">{t.sec1Sub}</p>
           <div className="grid">
             <div>
-              <label htmlFor="inp-name">Nome de quem vai usar o livro</label>
-              <input id="inp-name" type="text" placeholder="Ex.: Maria, Pedro, você…" value={name} onChange={e => setName(e.target.value)} />
-            </div>
-            <div>
-              <label htmlFor="inp-title">Título do livro</label>
-              <input id="inp-title" type="text" value={title} onChange={e => setTitle(e.target.value)} />
-            </div>
-            <div>
-              <label htmlFor="sel-band">Faixa etária / nível</label>
-              <select id="sel-band" value={band} onChange={e => setBand(e.target.value)}>
-                {DATA.bands.map(b => (
-                  <option key={b.id} value={b.id}>{b.icon} {b.label} — {b.stage}</option>
+              <label htmlFor="sel-lang">{t.labelLang}</label>
+              <select id="sel-lang" value={lang} onChange={e => setLang(e.target.value)}>
+                {LANGS.map(l => (
+                  <option key={l.id} value={l.id}>{l.flag} {l.label}</option>
                 ))}
               </select>
             </div>
             <div>
-              <label htmlFor="sel-pages">Páginas de atividades por tema</label>
-              <select id="sel-pages" value={pagesPerSubject} onChange={e => setPagesPerSubject(parseInt(e.target.value, 10))}>
-                <option value="2">2 (livro rápido)</option>
-                <option value="3">3 (equilibrado)</option>
-                <option value="4">4 (completo)</option>
-                <option value="5">5 (maratona)</option>
+              <label htmlFor="inp-name">{t.labelName}</label>
+              <input id="inp-name" type="text" placeholder={t.labelNamePh} value={name} onChange={e => setName(e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="inp-title">{t.labelTitle}</label>
+              <input id="inp-title" type="text" placeholder={t.labelTitlePh} value={title} onChange={e => setTitle(e.target.value)} />
+            </div>
+            <div>
+              <label htmlFor="sel-theme">{t.labelTheme}</label>
+              <select id="sel-theme" value={theme} onChange={e => setTheme(e.target.value)}>
+                {THEMES.map(th => (
+                  <option key={th.id} value={th.id}>{th.icon} {th.id}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="sel-band">{t.labelBand}</label>
+              <select id="sel-band" value={band} onChange={e => setBand(e.target.value)}>
+                {DATA.bands.map(b => (
+                  <option key={b.id} value={b.id}>{b.icon} {I18N[lang].bands[b.id]?.label || b.id} — {I18N[lang].bands[b.id]?.stage}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="sel-pages">{t.labelTotal}</label>
+              <select id="sel-pages" value={totalPages} onChange={e => setTotalPages(parseInt(e.target.value, 10))}>
+                {PAGE_TARGETS.map(n => (
+                  <option key={n} value={n}>{n}</option>
+                ))}
               </select>
             </div>
           </div>
 
           <div style={{ marginTop: 16 }}>
-            <label>Temas do livro</label>
+            <label>{t.labelSubjects}</label>
             <div className="chips">
               {DATA.subjects.map(s => (
                 <button
@@ -148,29 +168,29 @@ export default function HomePage() {
                   className={`chip ${subjects.includes(s.id) ? 'on' : ''}`}
                   onClick={() => toggleSubject(s.id)}
                 >
-                  {s.icon} {s.name}
+                  {s.icon} {I18N[lang].subjects[s.id] || s.name}
                 </button>
               ))}
             </div>
-            <p className="hint">{bandObj?.hint}</p>
+            <p className="hint">{bandInfo?.hint}</p>
           </div>
 
           <div style={{ marginTop: 16 }}>
             <label htmlFor="inp-seed">
-              Semente de geração <span style={{ fontWeight: 400, color: 'var(--muted)' }}>(opcional — a mesma semente recria exatamente o mesmo livro)</span>
+              {t.labelSeed} <span style={{ fontWeight: 400, color: 'var(--muted)' }}>{t.labelSeedHint}</span>
             </label>
             <input id="inp-seed" type="text" placeholder="Ex.: 42" style={{ maxWidth: 220 }} value={seedText} onChange={e => setSeedText(e.target.value)} />
           </div>
 
           <div className="actions">
-            <button className="btn btn-primary" onClick={() => generate(false)}>✨ Gerar livro</button>
+            <button className="btn btn-primary" onClick={() => generate(false)}>{t.btnGenerate}</button>
             {html && (
               <>
-                <button className="btn btn-ghost" onClick={() => generate(true)}>🎲 Nova versão</button>
-                <button className="btn btn-ghost" onClick={() => window.print()}>🖨️ Imprimir / Salvar em PDF</button>
-                <button className="btn btn-ghost" onClick={download}>💾 Baixar livro (HTML)</button>
+                <button className="btn btn-ghost" onClick={() => generate(true)}>{t.btnNew}</button>
+                <button className="btn btn-ghost" onClick={() => window.print()}>{t.btnPrint}</button>
+                <button className="btn btn-ghost" onClick={download}>{t.btnDownload}</button>
                 <button className="btn btn-primary" onClick={save} disabled={saving}>
-                  {saving ? '⏳ Salvando…' : '🗄️ Salvar no servidor'}
+                  {saving ? t.saving : t.btnSave}
                 </button>
               </>
             )}
@@ -182,11 +202,11 @@ export default function HomePage() {
       <div id="book" className="book" dangerouslySetInnerHTML={{ __html: html || '' }} />
       {!html && (
         <main className="container no-print">
-          <div className="empty">Configure acima e clique em <b>✨ Gerar livro</b> — a pré-visualização das páginas aparece aqui.</div>
+          <div className="empty">{t.empty}</div>
         </main>
       )}
 
-      <footer className="app-foot no-print">Lumi Livros · Next.js + Node + PostgreSQL · pronto para impressão A4</footer>
+      <footer className="app-foot no-print">{t.foot}</footer>
     </>
   );
 }
