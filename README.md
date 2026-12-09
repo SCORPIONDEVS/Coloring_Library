@@ -16,7 +16,7 @@ Plataforma **full-stack** para criar livros educacionais personalizados para col
 
 - **4 matérias selecionáveis:** Matemática 🔢 · Português & Gramática 📖 · Ciências & Mundo 🔬 · Desafios & Raciocínio 🧩
 - **3 idiomas do livro:** Português 🇧🇷 · English 🇺🇸 · Español 🇪🇸 — capas, instruções, enigmas e gabarito traduzidos
-- **10 temas de atividades:** 🌈 Aventuras · 🚀 Espaço · 🚜 Fazenda · 🌊 Oceano · 🦖 Dinos · 🌳 Floresta · 🌷 Jardim · 🎉 Festa · ⚽ Esportes · 🚗 Transporte — emojis, palavras e desenhos temáticos em todos os exercícios
+- **10 temas de atividades:** 🌈 Aventuras · 🚀 Espaço · 🚜 Fazenda · 🌊 Oceano · 🦖 Dinos · 🌳 Floresta · 🌷 Jardim · 🎉 Festa · ⚽ Esportes · 🚗 Transporte — emojis, palavras e desenhos temáticos em todos os exercícios; **o desenho central da capa também muda conforme o tema**
 - **Quantidade de páginas configurável:** 12 a 60 páginas, distribuídas automaticamente entre as matérias (capa, introdução, gabarito e diploma incluídos)
 - **Desenhos para colorir em SVG** (mandalas, animais, cenários, letras e números) com complexidade por nível e arte ligada ao tema
 - **Livro completo:** capa personalizada, separadores por tema, atividades alternadas com colorir, **gabarito** e **diploma**
