@@ -50,14 +50,29 @@ input[type=text]:focus,select:focus{outline:none;border-color:var(--primary-2);b
 .exercise-body>.problem-grid{flex:1;align-content:space-evenly}
 .instruction{font-size:16px;color:#4a4553;margin:0 0 6mm;background:#faf6ff;border-left:4px solid var(--primary-2);padding:10px 14px;border-radius:0 10px 10px 0}
 .page-foot{position:absolute;bottom:7mm;left:0;right:0;text-align:center;font-size:10.5px;color:#a09aae;letter-spacing:.6px}
-.cover{display:flex;flex-direction:column;align-items:center;text-align:center;background:linear-gradient(160deg,#fff 65%,#f3efff);border:3px solid var(--primary);border-radius:10px}
-.cover .deco{width:78mm;height:78mm;margin:6mm auto 2mm}
-.cover h1{font-size:34px;margin:2mm 0 1mm;color:var(--primary)}
-.cover .for{font-size:16px;margin:0 0 3mm}
-.cover .band-badge{display:inline-block;background:linear-gradient(120deg,var(--primary),var(--accent));color:#fff;font-weight:800;font-size:14px;padding:6px 18px;border-radius:999px;margin:2mm 0}
-.cover .belong{margin-top:6mm;font-size:14px}
-.cover .name-line{width:80mm;border-bottom:2px dotted var(--ink);height:10mm;margin:2mm auto}
-.cover .date{color:var(--muted);font-size:12px;margin-top:auto;padding-bottom:4mm}
+.cover{display:flex;flex-direction:column;align-items:center;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(165deg,#fffbe6 0%,#e5f6ff 42%,#ffeaf3 78%,#fff3d6 100%);
+  border:7px solid #ffb703;border-radius:26px;
+  box-shadow:inset 0 0 0 5px #fff,inset 0 0 0 9px #ffd166;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cover::before{content:'';position:absolute;inset:0;pointer-events:none;opacity:.4;
+  background-image:radial-gradient(#ff8fab 3px,transparent 3.5px),radial-gradient(#4cc9f0 2.5px,transparent 3px),radial-gradient(#8ac926 2.5px,transparent 3px),radial-gradient(#ffb703 2px,transparent 2.5px);
+  background-size:96px 96px,74px 74px,120px 120px,88px 88px;
+  background-position:8px 12px,42px 60px,20px 30px,66px 90px;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cover>*{position:relative}
+.cover .deco{width:98mm;height:84mm;margin:8mm auto 0}
+.cover .party{font-size:30px;letter-spacing:8px;margin:2mm 0 1mm}
+.cover h1{font-family:'Comic Sans MS','Chalkboard SE','Comic Neue','Segoe UI',cursive;
+  font-size:40px;line-height:1.15;margin:1mm 6mm 2mm;max-width:170mm;
+  background:linear-gradient(90deg,#ff595e,#ff924c,#e9b517,#43aa5b,#1982c4,#7c5cff);
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#ff595e;
+  print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cover .for{font-size:16px;font-weight:600;margin:0 0 3mm;color:#4a4553;background:#fff;border:2px dashed #ffb703;border-radius:999px;padding:4px 16px}
+.cover .band-badge{display:inline-block;background:linear-gradient(120deg,#ff595e,#ff924c);color:#fff;font-weight:800;font-size:15px;padding:8px 22px;border-radius:999px;margin:2mm 0;box-shadow:0 3px 0 #d94a4f;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+.cover .belong{margin-top:7mm;font-size:16px;font-weight:700;font-family:'Comic Sans MS','Chalkboard SE','Segoe UI',cursive;color:#2d2a32}
+.cover .name-line{width:90mm;border-bottom:3px dotted #ff595e;height:11mm;margin:2mm auto}
+.cover .date{color:#8a8494;font-size:12.5px;margin-top:auto;padding-bottom:5mm;font-weight:600}
 .problem-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 10mm}
 .problem{font-size:20px;padding:10px 4px;border-bottom:1px dashed #d8d2c8}
 .blank{display:inline-block;min-width:80px;border-bottom:2px solid var(--ink);height:26px;vertical-align:bottom}
